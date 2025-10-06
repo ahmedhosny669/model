@@ -1,0 +1,187 @@
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Courgette&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* /Fonts/ */
+/* navbar */
+body {
+    overflow-x: hidden;
+}
+/* upper-footer */
+/* Container for the gallery */
+.upper-footer .container {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.upper-footer .container .first-upper-footer-div {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    justify-content: flex-start;
+}
+.upper-footer .container .first-upper-footer-div ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: flex-start;
+}
+.upper-footer .container .first-upper-footer-div i {
+    color: #999999;
+}
+.upper-footer i {
+    margin-right: 5px;
+    font-size: 13px;
+}
+.upper-footer p,
+.upper-footer ul,
+.upper-footer span {
+    font-family: Montserrat;
+    font-weight: 400;
+    font-size: 13px;
+    color: #999999;
+    line-height: 1.7;
+}
+.upper-footer span {
+    color: #555555;
+}
+
+.upper-footer .container > div {
+    max-width: 400px;
+}
+.upper-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.upper-footer a {
+    text-decoration: none;
+    color: #ec1d25;
+}
+.upper-footer h4 {
+    font-family: Poppins;
+    font-weight: 500;
+    font-size: 18px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+.upper-footer .gallery,
+.upper-footer .contact-us, 
+.upper-footer .latest-twitter, 
+.upper-footer .opening-times {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 25px;
+}
+.upper-footer .gallery-imgs {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(3,1fr);
+    gap: 10px;
+}
+.upper-footer .gallery-imgs img {
+    max-width: 80px;
+}
+/* حاوية الصور */
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  /* تنسيق الصور الصغيرة في المعرض */
+  .gallery-imgs img {
+    width: 120px; /* عرض الصور المصغرة */
+    margin: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease; /* تأثير تكبير الصورة عند التمرير */
+  }
+  
+  .gallery-imgs img:hover {
+    transform: scale(1.1); /* تكبير الصورة عند التمرير فوقها */
+  }
+  
+  /* Popup Styles */
+  .popup {
+    display: none; /* إخفاء النافذة المنبثقة افتراضيًا */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; /* عرض كامل نافذة المتصفح */
+    height: 100vh; /* ارتفاع كامل نافذة المتصفح */
+    background-color: rgba(0, 0, 0, 0.9); /* خلفية داكنة شبه شفافة */
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* محتوى النافذة المنبثقة */
+  .popup-content {
+    position: relative;
+    width: 100%;  /* العرض 100% من الشاشة */
+    height: 100%; /* الارتفاع 100% من الشاشة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* إخفاء أي جزء من الصورة يتجاوز المساحة */
+  }
+  
+  /* صورة داخل النافذة المنبثقة */
+  .popup-content img {
+    width: 100%;  /* تجعل الصورة تأخذ العرض الكامل */
+    height: 100%; /* تجعل الصورة تأخذ الارتفاع الكامل */
+    object-fit: contain; /* تأكد من أن الصورة تحافظ على النسب وتناسب الشاشة */
+  }
+  
+  /* زر الإغلاق */
+  .close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.7); /* خلفية داكنة للزر */
+    padding: 10px;
+    border-radius: 50%;
+    z-index: 1000; /* تأكد من أن زر الإغلاق يظهر فوق الصورة */
+  }
+  
+  /* أزرار التنقل (يمين ويسار) */
+  .popup-controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .popup-button {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: none;
+    padding: 15px 30px;
+    font-size: 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border-radius: 50%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .popup-button:hover {
+    background-color: rgba(255, 255, 255, 1);
+    transform: scale(1.1); /* تكبير الأزرار عند التمرير فوقها */
+  }
+  
+  /* عند التمرير على زر الإغلاق */
+  .close:hover {
+    background-color: rgba(255, 0, 0, 0.7); /* تغيير لون خلفية زر الإغلاق */
+    transform: scale(1.2);
+  }
+  
+  
+/* /upper-footer/ */
